@@ -1,0 +1,376 @@
+[gd_scene format=3 uid="uid://cq1l7k73owbf1"]
+
+[ext_resource type="Script" uid="uid://dfywj5kbv4ebx" path="res://scripts/game.gd" id="1_iywne"]
+[ext_resource type="Texture2D" uid="uid://bsekv0u3t3pu7" path="res://assets/images/restart.svg" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://rellj1vhffs7" path="res://assets/images/menu.svg" id="3_lbhrr"]
+[ext_resource type="StyleBox" uid="uid://qcthqfqdgg7k" path="res://assets/style/menu_btn_light_normal_style.tres" id="6_kvpfn"]
+[ext_resource type="StyleBox" uid="uid://cw6cc40s8gtp7" path="res://assets/style/menu_btn_light_hover_style.tres" id="8_dinhu"]
+[ext_resource type="StyleBox" uid="uid://cyfo5ktwnhuud" path="res://assets/style/menu_btn_style.tres" id="8_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://c737lsceab3vd" path="res://assets/images/play.svg" id="8_trtic"]
+[ext_resource type="Texture2D" uid="uid://cnrl5ftspgsqh" path="res://assets/images/select_level.svg" id="9_ir15t"]
+[ext_resource type="Material" uid="uid://cdkasw1o1os3l" path="res://assets/style/menu_title_material.tres" id="9_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://bbo17l5cijrmo" path="res://assets/images/random.svg" id="10_ca42v"]
+[ext_resource type="Texture2D" uid="uid://ddbe7g50bv0bw" path="res://assets/images/close.svg" id="11_kvpfn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnu2h"]
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 0.03137255)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(1, 1, 1, 0.03137255)
+shadow_size = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtaks"]
+bg_color = Color(0.039, 0.059, 0.102, 0.92)
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvpfn"]
+bg_color = Color(0.039, 0.059, 0.102, 0.922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4h3mk"]
+bg_color = Color(0.039, 0.059, 0.102, 0.922)
+
+[node name="Game" type="Control" unique_id=950204109]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_iywne")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1772147557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.039215688, 0.05882353, 0.101960786, 0.69411767)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2051215390]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_right = 300.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lnu2h")
+
+[node name="MainVBox" type="VBoxContainer" parent="PanelContainer" unique_id=439122954]
+layout_mode = 2
+
+[node name="HUD" type="HBoxContainer" parent="PanelContainer/MainVBox" unique_id=1956015659]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LevelStat" type="VBoxContainer" parent="PanelContainer/MainVBox/HUD" unique_id=857936009]
+layout_mode = 2
+
+[node name="LevelValue" type="Label" parent="PanelContainer/MainVBox/HUD/LevelStat" unique_id=634598272]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+theme_override_font_sizes/font_size = 20
+text = "1"
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="PanelContainer/MainVBox/HUD/LevelStat" unique_id=521738624]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Level"
+horizontal_alignment = 1
+
+[node name="MovesStat" type="VBoxContainer" parent="PanelContainer/MainVBox/HUD" unique_id=1546760897]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MovesValue" type="Label" parent="PanelContainer/MainVBox/HUD/MovesStat" unique_id=320691794]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+theme_override_font_sizes/font_size = 20
+text = "0"
+horizontal_alignment = 1
+
+[node name="MovesLabel" type="Label" parent="PanelContainer/MainVBox/HUD/MovesStat" unique_id=1275471954]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Moves"
+horizontal_alignment = 1
+
+[node name="BestStat" type="VBoxContainer" parent="PanelContainer/MainVBox/HUD" unique_id=1699879284]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BestValue" type="Label" parent="PanelContainer/MainVBox/HUD/BestStat" unique_id=1157673051]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+theme_override_font_sizes/font_size = 20
+text = "-"
+horizontal_alignment = 1
+
+[node name="BestLabel" type="Label" parent="PanelContainer/MainVBox/HUD/BestStat" unique_id=53356802]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Best"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MainVBox/HUD" unique_id=1627383627]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="PanelContainer/MainVBox/HUD/HBoxContainer" unique_id=524826467]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("2_lnu2h")
+
+[node name="MenuButton" type="Button" parent="PanelContainer/MainVBox/HUD/HBoxContainer" unique_id=1136252450]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("3_lbhrr")
+icon_alignment = 1
+
+[node name="SolverButton" type="Button" parent="PanelContainer/MainVBox/HUD/HBoxContainer" unique_id=1853932838]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("8_trtic")
+icon_alignment = 1
+
+[node name="BoardWrapper" type="Control" parent="PanelContainer/MainVBox" unique_id=718216650]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BoardArea" type="CenterContainer" parent="PanelContainer/MainVBox/BoardWrapper" unique_id=1846955683]
+custom_minimum_size = Vector2(520, 520)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="BoardContainer" type="GridContainer" parent="PanelContainer/MainVBox/BoardWrapper/BoardArea" unique_id=918050009]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=598920849]
+
+[node name="LevelSelectOverlay" type="PanelContainer" parent="UI" unique_id=277044621]
+unique_name_in_owner = true
+visible = false
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -316.0
+offset_right = 316.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/LevelSelectOverlay" unique_id=1342510079]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="LevelSelectPanel" type="VBoxContainer" parent="UI/LevelSelectOverlay/MarginContainer" unique_id=552513043]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="HBoxContainer" parent="UI/LevelSelectOverlay/MarginContainer/LevelSelectPanel" unique_id=1795145938]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/LevelSelectOverlay/MarginContainer/LevelSelectPanel/Header" unique_id=1821859209]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Levels"
+
+[node name="CloseBtn" type="Button" parent="UI/LevelSelectOverlay/MarginContainer/LevelSelectPanel/Header" unique_id=1580679203]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("11_kvpfn")
+
+[node name="LevelGrid" type="GridContainer" parent="UI/LevelSelectOverlay/MarginContainer/LevelSelectPanel" unique_id=1563785298]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 10
+
+[node name="CompleteOverlay" type="PanelContainer" parent="UI" unique_id=634518842]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="CompletePanel" type="VBoxContainer" parent="UI/CompleteOverlay" unique_id=562156793]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CompleteTitle" type="Label" parent="UI/CompleteOverlay/CompletePanel" unique_id=460699453]
+unique_name_in_owner = true
+material = ExtResource("9_kvpfn")
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "Level Complete!"
+
+[node name="CompleteSub" type="Label" parent="UI/CompleteOverlay/CompletePanel" unique_id=1083465626]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5176471, 0.5803922, 0.654902, 1)
+text = "X moves"
+horizontal_alignment = 1
+
+[node name="CompleteRecord" type="Label" parent="UI/CompleteOverlay/CompletePanel" unique_id=313316402]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5176471, 0.5803922, 0.654902, 1)
+text = "New Record!"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="UI/CompleteOverlay/CompletePanel" unique_id=611015060]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="CompleteNextBtn" type="Button" parent="UI/CompleteOverlay/CompletePanel/Buttons" unique_id=1219260121]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = ExtResource("6_kvpfn")
+theme_override_styles/pressed = ExtResource("6_kvpfn")
+theme_override_styles/hover = ExtResource("8_dinhu")
+text = "Next"
+
+[node name="CompleteRetryBtn" type="Button" parent="UI/CompleteOverlay/CompletePanel/Buttons" unique_id=1606728302]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = ExtResource("8_kvpfn")
+theme_override_styles/pressed = ExtResource("8_kvpfn")
+theme_override_styles/hover = ExtResource("8_kvpfn")
+text = "Retry"
+
+[node name="CompleteMenuBtn" type="Button" parent="UI/CompleteOverlay/CompletePanel/Buttons" unique_id=650927510]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = ExtResource("8_kvpfn")
+theme_override_styles/pressed = ExtResource("8_kvpfn")
+theme_override_styles/hover = ExtResource("8_kvpfn")
+text = "Menu"
+
+[node name="MenuOverlay" type="PanelContainer" parent="UI" unique_id=1899161449]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4h3mk")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/MenuOverlay" unique_id=822695448]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MenuOverlay/MarginContainer" unique_id=182108474]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="UI/MenuOverlay/MarginContainer/VBoxContainer" unique_id=1785831552]
+material = ExtResource("9_kvpfn")
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "Lights Out"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="UI/MenuOverlay/MarginContainer/VBoxContainer" unique_id=506827072]
+clip_contents = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.5176471, 0.5803922, 0.654902, 1)
+theme_override_font_sizes/font_size = 13
+text = "Toggle lights to turn them all off. Clicking a light flips it and its neighbors."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MenuOverlay/MarginContainer/VBoxContainer" unique_id=1732175947]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="UI/MenuOverlay/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1970336713]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/icon_max_width = 24
+theme_override_styles/normal = ExtResource("6_kvpfn")
+theme_override_styles/pressed = ExtResource("6_kvpfn")
+theme_override_styles/hover = ExtResource("8_dinhu")
+text = "Play"
+icon = ExtResource("8_trtic")
+
+[node name="LevelSelectBtn" type="Button" parent="UI/MenuOverlay/MarginContainer/VBoxContainer/VBoxContainer" unique_id=1329205518]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = ExtResource("8_kvpfn")
+theme_override_styles/pressed = ExtResource("8_kvpfn")
+theme_override_styles/hover = ExtResource("8_kvpfn")
+text = "Select Level"
+icon = ExtResource("9_ir15t")
+
+[node name="RandomBtn" type="Button" parent="UI/MenuOverlay/MarginContainer/VBoxContainer/VBoxContainer" unique_id=2123856232]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = ExtResource("8_kvpfn")
+theme_override_styles/pressed = ExtResource("8_kvpfn")
+theme_override_styles/hover = ExtResource("8_kvpfn")
+text = "Random Puzzle"
+icon = ExtResource("10_ca42v")
+
+[node name="AutoSolveTimer" type="Timer" parent="." unique_id=20823020]
+wait_time = 0.3
+one_shot = true

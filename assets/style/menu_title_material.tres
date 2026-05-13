@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cdkasw1o1os3l"]
+
+[ext_resource type="Shader" uid="uid://cqgeh3sie2tjg" path="res://assets/style/menu_title.gdshader" id="1_4i786"]
+
+[resource]
+shader = ExtResource("1_4i786")
+shader_parameter/color_start = Color(0.22, 0.74, 0.97, 1)
+shader_parameter/color_end = Color(0.51, 0.55, 0.97, 1)
+shader_parameter/direction = 0
+shader_parameter/label_size = Vector2(100, 30)

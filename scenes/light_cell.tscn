@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cqddkdw2edx2v"]
+
+[ext_resource type="Script" uid="uid://t8l3u88548kh" path="res://scripts/light_cell.gd" id="1_b2452"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wdek"]
+bg_color = Color(0.101960786, 0.1254902, 0.1882353, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="BoardCell" type="Panel" unique_id=849253320]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_5wdek")
+script = ExtResource("1_b2452")

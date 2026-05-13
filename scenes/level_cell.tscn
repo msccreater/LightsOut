@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dnnt8v4c7v714"]
+
+[ext_resource type="Script" uid="uid://g3q0btj4cvtn" path="res://scripts/level_cell.gd" id="1_cud1j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cud1j"]
+bg_color = Color(1, 1, 1, 0.03137255)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_luwth"]
+bg_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="LevelCell" type="Panel" unique_id=148845920]
+custom_minimum_size = Vector2(54, 54)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cud1j")
+script = ExtResource("1_cud1j")
+
+[node name="Label" type="Label" parent="." unique_id=1111137036]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CompleteDot" type="Panel" parent="." unique_id=1763306239]
+visible = false
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -8.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_luwth")
