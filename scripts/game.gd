@@ -123,12 +123,12 @@ func _init_level_grid() -> void:
 			cell.is_completed = true
 		
 		cell.level_cell_pressed.connect(_on_level_selected.bind(i))
-		#level_grid.add_child(cell)
 	
 	# 随机模式按钮
 	var random_cell: LevelCell = level_cell.instantiate()
 	level_grid.add_child(random_cell)
 	random_cell.label.text = "?"
+	random_cell.is_unlocked = true
 	random_cell.label.add_theme_color_override("font_color", Color("#38bdf8"))
 	random_cell.level_cell_pressed.connect(_start_random)
 
